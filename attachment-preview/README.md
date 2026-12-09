@@ -7,6 +7,15 @@ Images, PDF, audio, video and text are shown natively by the browser. Office, Op
 converted to PDF by an **optional** [Gotenberg](https://gotenberg.dev) service. No core template is overridden.
 French: [README.fr.md](README.fr.md).
 
+![A message with five attachments: thumbnails for the image and the PDF](docs/message-thumbnails.png)
+
+| Word file, converted by Gotenberg | PDF | Image |
+|---|---|---|
+| ![Word document open in the viewer](docs/preview-docx.png) | ![PDF open in the viewer](docs/preview-pdf.png) | ![Image open in the viewer](docs/preview-image.png) |
+
+More: [Excel file, converted](docs/preview-xlsx.png). The screenshots show a custom theme; the viewer itself looks the same
+with any theme. All names and documents in them are made up.
+
 - **Hooks**: `filter.app-data` (signed-in user only) → `Plugins['attachment-preview'] = {gotenbergEnabled,
   convertibleExtensions, maxSizeMb, prefetch}`, read client side with `rl.pluginSettingsGet('attachment-preview', …)`;
   `main.content-security-policy` (see Security); `addPartHook('AttachmentPreview', …)` → endpoint

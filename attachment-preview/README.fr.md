@@ -8,6 +8,15 @@ navigateur. Les fichiers Office, OpenDocument, RTF, CSV et apparentés sont conv
 [Gotenberg](https://gotenberg.dev) **optionnel**. Aucun gabarit du core n'est écrasé.
 English: [README.md](README.md).
 
+![Un message avec cinq pièces jointes : vignettes de l'image et du PDF](docs/message-thumbnails.png)
+
+| Fichier Word, converti par Gotenberg | PDF | Image |
+|---|---|---|
+| ![Document Word ouvert dans l'aperçu](docs/preview-docx.png) | ![PDF ouvert dans l'aperçu](docs/preview-pdf.png) | ![Image ouverte dans l'aperçu](docs/preview-image.png) |
+
+Aussi : [fichier Excel, converti](docs/preview-xlsx.png). Les captures montrent un thème personnalisé ; l'aperçu est le même
+avec n'importe quel thème. Les noms et documents affichés sont fictifs.
+
 - **Hooks** : `filter.app-data` (utilisateur connecté seulement) → `Plugins['attachment-preview'] = {gotenbergEnabled,
   convertibleExtensions, maxSizeMb, prefetch}`, lu côté client par `rl.pluginSettingsGet('attachment-preview', …)` ;
   `main.content-security-policy` (voir Sécurité) ; `addPartHook('AttachmentPreview', …)` → point d'entrée
