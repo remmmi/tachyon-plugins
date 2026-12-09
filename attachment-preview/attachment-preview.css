@@ -1,0 +1,50 @@
+/* attachment-preview — full-screen viewer. Light only; icons reuse the core's --icon-* masks. */
+.ap-root { position: fixed; inset: 0; z-index: 5000; background: rgba(32,33,36,.92); display: grid; grid-template-rows: 56px minmax(0, 1fr); grid-template-columns: 80px minmax(0, 1fr) 80px; animation: ap-in 120ms ease-out; color: #fff; font-family: var(--main-font-family, var(--fontSans)); font-size: 14px; }
+@keyframes ap-in { from { opacity: 0 } to { opacity: 1 } }
+.ap-bar { grid-column: 1 / 4; background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,0)); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 12px 0 20px; min-width: 0; }
+.ap-info { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.ap-name { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60vw; }
+.ap-size, .ap-counter { font-size: 12px; color: rgba(255,255,255,.7); white-space: nowrap; }
+.ap-actions { display: flex; gap: 4px; flex: none; }
+.ap-btn { width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; }
+.ap-btn[hidden] { display: none; }
+.ap-btn:hover { background: rgba(255,255,255,.12); color: #fff; }
+.ap-btn:focus { outline: none; }
+.ap-btn:focus-visible { background: rgba(255,255,255,.12); outline: 2px solid #a8c7fa; outline-offset: 2px; }
+.ap-btn::before { content: ""; width: 20px; height: 20px; background-color: currentColor; -webkit-mask: var(--ap-icon) no-repeat center / contain; mask: var(--ap-icon) no-repeat center / contain; }
+.ap-icon-download::before { --ap-icon: var(--icon-download); }
+.ap-icon-open::before { --ap-icon: var(--icon-link); }
+.ap-icon-close::before { --ap-icon: var(--icon-x); }
+.ap-icon-prev, .ap-icon-next { align-self: center; justify-self: center; width: 48px; height: 48px; opacity: .6; }
+.ap-icon-prev::before { --ap-icon: var(--icon-chevron-left); width: 28px; height: 28px; }
+.ap-icon-next::before { --ap-icon: var(--icon-chevron-right); width: 28px; height: 28px; }
+.ap-root:hover .ap-icon-prev, .ap-root:hover .ap-icon-next, .ap-icon-prev:focus-visible, .ap-icon-next:focus-visible { opacity: 1; }
+.ap-single .ap-icon-prev, .ap-single .ap-icon-next { visibility: hidden; }
+.ap-body { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 0 0 24px; }
+.ap-loading { position: absolute; inset: 0 0 24px; visibility: hidden; }
+.ap-content { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 0; }
+.ap-image { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; background: #fff; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+.ap-frame { width: min(1000px, 100%); height: 100%; border: 0; border-radius: 8px; background: #fff; }
+.ap-frame-text { width: min(900px, 100%); }
+.ap-media { max-width: 100%; max-height: 100%; }
+audio.ap-media { width: min(600px, 100%); }
+.ap-wait { color: rgba(255,255,255,.85); font-size: 14px; display: flex; align-items: center; gap: 12px; }
+.ap-wait::before { content: ""; width: 32px; height: 32px; border: 3px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: ap-spin .8s linear infinite; }
+@keyframes ap-spin { to { transform: rotate(360deg) } }
+.ap-panel { background: #fff; color: #202124; border-radius: 16px; padding: 32px 40px; text-align: center; max-width: 420px; }
+.ap-panel-text { font-size: 14px; margin-bottom: 20px; }
+.ap-panel-btn { display: inline-block; background: #d3e3fd; color: #041e49; border-radius: 20px; padding: 8px 20px; font-size: 14px; font-weight: 500; text-decoration: none; }
+.ap-panel-btn:hover { filter: brightness(.95); color: #041e49; text-decoration: none; }
+.ap-panel-btn:focus { outline: none; }
+.ap-panel-btn:focus-visible { outline: 2px solid #0b57d0; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+	.ap-root { animation: none; }
+	.ap-wait::before { animation-duration: 2.4s; }
+}
+/* PDF thumbnail (first page) in the attachment's icon box; the type icon underneath is hidden */
+.attachmentItem .attachmentIcon.ap-has-thumb { overflow: hidden; }
+.attachmentItem .attachmentIcon.ap-has-thumb .ap-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.attachmentItem .attachmentIcon.ap-has-thumb .iconMain { display: none !important; }
+/* compose window: an uploaded chip opens the viewer */
+#V-PopupsCompose .attachmentList .attachmentItem:not(.waiting):not(.error) { cursor: pointer; }
+#V-PopupsCompose .attachmentList .attachmentItem .close { cursor: pointer; }
