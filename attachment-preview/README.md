@@ -178,6 +178,10 @@ install), then enable **Attachment Preview** in *Admin → Extensions*. From a c
 Tachyon's data folder, which Tachyon replaces when the plugin is reinstalled from the admin panel. Office conversion
 stays off until you set up Gotenberg (see [Gotenberg option](#gotenberg-option)).
 
+## Bug reports
+
+Bug reports and questions: https://github.com/remmmi/tachyon-plugins/issues
+
 ## License
 
 AGPL-3.0, like the core: see [LICENSE](LICENSE).

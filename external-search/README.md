@@ -254,6 +254,10 @@ The tests are plain PHP scripts with fake Tachyon and MailSo classes (no Tachyon
 for t in tests/*Test.php; do php "$t" || exit 1; done
 ```
 
+## Bug reports
+
+Bug reports and questions: https://github.com/remmmi/tachyon-plugins/issues
+
 ## License
 
 GNU Affero General Public License v3 or later, see [LICENSE](LICENSE).

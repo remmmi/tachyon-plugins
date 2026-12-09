@@ -25,7 +25,8 @@ Read this whole file before acting. Then read, as needed: `README.md` (the plugi
 
 1. **Never modify the code of Tachyon or SnappyMail**, neither a file nor the image. Everything goes through the
    plugin, its settings, `application.ini`, or the kit in `deploy/`. If something seems to need a core patch, stop,
-   explain it to the person, and suggest an issue upstream (https://github.com/kimusan/Tachyon/issues).
+   explain it to the person, and open an issue in this repository
+   (https://github.com/remmmi/tachyon-plugins/issues); if the core is at fault, it will be taken upstream from there.
 2. **Never write to the mailbox.** The indexer only reads (`EXAMINE`, `BODY.PEEK`). Do not test by moving, flagging
    or deleting mail.
 3. **No key or password in a versioned file or in a message.** Secrets live in `deploy/secrets/` and

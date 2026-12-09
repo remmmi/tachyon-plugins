@@ -185,6 +185,10 @@ une installation standard), puis activer **Attachment Preview** dans *Admin → 
 données de Tachyon, qui remplace le dossier du plugin quand on le réinstalle depuis l'admin. La conversion des documents
 Office reste coupée tant que Gotenberg n'est pas en place (voir l'option Gotenberg).
 
+## Signaler un bug
+
+Bugs et questions : https://github.com/remmmi/tachyon-plugins/issues
+
 ## Licence
 
 AGPL-3.0, comme le core : voir [LICENSE](LICENSE).
